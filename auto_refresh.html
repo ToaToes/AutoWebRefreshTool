@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Auto Refresh Tool</title>
+  <style>
+    body { font-family: Arial; background:#1a1a2e; color:white; 
+           display:flex; justify-content:center; align-items:center; 
+           height:100vh; margin:0; }
+    .box { text-align:center; background:#16213e; padding:2rem; 
+           border-radius:8px; min-width:400px; }
+    input { width:300px; padding:8px; margin:8px 0; border-radius:4px; 
+            border:1px solid #444; background:#0d1f3c; color:white; font-size:14px; }
+    button { background:#1a7f6e; color:white; border:none; padding:10px 24px; 
+             border-radius:4px; cursor:pointer; font-size:14px; margin-top:10px; }
+    button:hover { background:#22a08a; }
+    #status { color:#22a08a; margin-top:10px; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Auto Refresh Tool</h2>
+    <div>
+      <label>Website：</label><br>
+      <input type="text" id="url" value="https://" placeholder="https://example.com">
+    </div>
+    <div>
+      <label>刷新间隔（秒）：</label><br>
+      <input type="number" id="interval" value="1" min="1" max="60" style="width:80px;">
+    </div>
+    <button onclick="startRefresh()">▶ Start Refresh</button>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    function startRefresh() {
+      const url = document.getElementById('url').value.trim();
+      const interval = document.getElementById('interval').value;
+
+      const html = `
+        <!DOCTYPE html>
+        <html>
+        <body style="margin:0">
+        <iframe
+          id="frame"
+          src="${url}"
+          style="width:100vw;height:100vh;border:none;">
+        </iframe>
+
+        <script>
+        setInterval(() => {
+          document.getElementById('frame').src =
+            document.getElementById('frame').src;
+        }, ${interval * 1000});
+        <\/script>
+        </body>
+        </html>`;
+
+      const win = window.open();
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+    }
+  </script>
+</body>
+</html>
